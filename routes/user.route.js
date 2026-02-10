@@ -4,7 +4,7 @@ const router = express.Router();
 import {getUserByEmail} from '../services/user.service.js'
 import {createNewUser} from '../services/user.service.js'
 import { hashSaltPassword } from "../utils/hash.js";
-import jwt from 'jsonwebtoken'
+import {createUserToken} from '../utils/token.js'
 
 
 
@@ -54,7 +54,7 @@ try {
       if(hashedPassword != user.password){
          return res.status(400).json({error:"Invalid credentials"});
       }
-      const token=jwt.sign({id:user.id},process.env.JWT_SECRET);
+      const token=await createUserToken({id:user.id})
 
   return res.status(200).json({token});
 } catch (error) {

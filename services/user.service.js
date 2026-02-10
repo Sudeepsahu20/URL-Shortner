@@ -33,3 +33,4 @@ export async function createNewUser(firstName,lastName,email,password) {
 
       return user;
 }
+

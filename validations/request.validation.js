@@ -13,3 +13,8 @@ export const ReqPostValidationlogin=z.object({
  email: z.string().email().toLowerCase(),
 password: z.string().min(6),
 })
+
+export const shortenPostBodySchema=z.object({
+  url:z.string().url(),
+  code:z.string().optional()
+})
